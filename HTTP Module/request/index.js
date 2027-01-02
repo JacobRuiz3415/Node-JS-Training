@@ -1,11 +1,11 @@
 const https = require("https");
 const fs = require("fs");
-const { hostname } = require("os");
+//const { hostname } = require("os");
 
 const options = {
     hostname: "en.wikipedia.org",
     port: 443,
-    path: "/wiki/cher",
+    path: "/wiki/Dog",
     method: "GET"
 };
 
