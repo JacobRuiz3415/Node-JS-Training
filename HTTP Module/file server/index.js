@@ -1,5 +1,16 @@
 const {createServer } = require("http");
 const { createReadStream } = require("fs");
+const console = require("console");
+
+//
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+
+//portand dir
+const PORT = 300;
+const PUBLIC_DIR = path.join(__dirname, 'public');
 
 const sendFile = (res, status, type, file) => {
     res.writeHead(status, {"content-type": type});
@@ -41,3 +52,5 @@ createServer((req, res) => {
 }).listen(3000);
 
 console.log("web server")
+console.log(`URL: http://localhost:${PORT}`)
+console.log(`📂 Serving directory: ${PUBLIC_DIR}`);
