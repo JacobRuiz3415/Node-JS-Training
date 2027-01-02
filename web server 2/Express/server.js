@@ -26,6 +26,23 @@ app.post("/dictionary", async (req, res, next) => {
   }
 });
 
+app.delete("/dictionary/:term", async (req, res, next) => {
+  const updatedTerms = skiTerms.filter(({ term }) => term !== req.params.term);
+
+  try {
+    await save(updatedTerms);
+    skiTerms.splice(0, skiTerms.length, ...updatedTerms);
+    res.json({
+      status: "success",
+      removed: req.params.term,
+      newLength: skiTerms.length
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+
 const save = (terms) =>
   writeFile("./ski-terms.json", JSON.stringify(terms, null, 2));
 
