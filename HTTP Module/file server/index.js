@@ -27,7 +27,7 @@ createServer((req, res) => {
                 res,
                 200, 
                 "text/css",
-                "./syles.css"
+                "./styles.css"
             )
         
         default:
@@ -35,7 +35,7 @@ createServer((req, res) => {
                 res,
                 404, 
                 "text/html",
-                "./404.css"
+                "./404.html"
             )
     }
 }).listen(3000);
